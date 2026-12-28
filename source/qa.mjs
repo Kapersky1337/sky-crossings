@@ -6,7 +6,7 @@ const require=createRequire(import.meta.url)
 const base=process.argv[2]||'file://'+resolve('..')+'/'
 const b=await chromium.launch({channel:'chrome',headless:true})
 try{
- for(const section of ['','apollo/','fireball/']){
+ for(const section of ['experiment/','','apollo/','fireball/']){
  const p=await b.newPage({reducedMotion:'reduce',viewport:{width:390,height:855}})
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
@@ -23,6 +23,29 @@ try{
    await p.screenshot({path:name+width+'.jpg',quality:87})
    console.log(name,width,'axe',await p.evaluate(async()=> (await window.axe.run()).violations.map(v=>v.id+' '+v.nodes.slice(0,3).map(n=>n.target[0]))))
   }
+ }
+ if(section==='experiment/'){
+  const winner=()=>p.locator('#winner').innerText()
+  assert.equal(await winner(),'Camera D')
+  await p.locator('#line').screenshot({path:'line.jpg'})
+  await p.locator('#left').click()
+  assert.equal(await winner(),'Camera A')
+  await p.locator('#right').click()
+  assert.equal(await winner(),'Camera G')
+  await p.locator('#gap').click()
+  assert.equal(await winner(),'No triple alignment')
+  await p.locator('#size').selectOption('340')
+  assert.match(await winner(),/^Cameras/)
+  const results=()=>p.locator('#forecastBars').innerText()
+  assert.match(await results(),/18.3 m/)
+  await p.locator('#useAxis').uncheck()
+  assert.match(await results(),/371.9 m/)
+  await p.locator('#useTime').uncheck()
+  assert.match(await results(),/337.6 m/)
+  await p.locator('#useAxis').check()
+  assert.match(await results(),/42.5 m/)
+  await p.locator('#axis').fill('50')
+  assert.match(await results(),/55.2 m/)
  }
  if(!section){
  for(const section of ['sky','test'])await p.locator('#'+section).screenshot({path:name+section+'.jpg'})

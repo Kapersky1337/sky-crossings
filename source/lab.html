@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can the first shadow predict the next two? · Zeel Patel</title>
+<meta name="description" content="Two orbit models. Two kilometres apart. Test a seven-camera experiment for Apophis on 13 April 2029.">
+<meta property="og:title" content="One asteroid. Three blinks?"><meta property="og:type" content="article">
+<meta property="og:description" content="Explore two competing predictions for Apophis and a way to test them. An interactive study by Zeel Patel.">
+<meta property="og:image" content="https://kapersky1337.github.io/sky-crossings/media/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080d18"><link rel="icon" href="data:,">
+<style>@font-face{font-family:DM;src:url(../media/text.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:Instrument;src:url(../media/display.woff2);font-style:italic;font-weight:400;font-display:swap}</style></head>
+<body class="bg-[#080d18] text-[#f4f7fa] font-sans [&_button]:cursor-pointer [&_a:hover]:underline [&_a]:underline-offset-4 [&_button:active]:scale-[.98] [&_button]:transition-transform selection:bg-teal-800">
+<main class="max-w-[1216px] mx-auto px-5 sm:px-12">
+<header class="flex justify-between items-center py-6 border-b border-white/15 gap-2 text-sm"><a href="../" class="font-bold sm:text-lg tracking-tight">← Sky Crossings</a><a href="https://github.com/Kapersky1337" class="font-semibold">Zeel Patel ↗</a></header>
+<section class="py-10 sm:py-16 relative">
+<div class="absolute pointer-events-none top-1 right-0 w-[32%] hidden md:block" aria-hidden="true"><img class="block w-full" src="../media/rock.webp" width="1800" height="1800" alt=""></div>
+<p class="font-mono uppercase tracking-widest text-mint text-xs">Apophis &nbsp; / &nbsp; 13 April 2029</p>
+<h1 class="font-medium tracking-[-.065em] leading-[1] text-[clamp(2.5rem,6.5vw,5.6rem)] mt-6">Can the first shadow<br><em class="font-serif text-mint text-[1.18em] font-normal tracking-[-.04em]">predict the next two?</em></h1>
+<div class="grid md:grid-cols-[1.3fr_1fr] gap-5 md:gap-12 mt-7 items-center">
+<p class="text-lg sm:text-[22px] leading-snug">Two orbital calculations put three fleeting star alignments over western Germany during a safe asteroid flyby. They disagree on where to stand by 2.13 kilometres.</p>
+<p class="text-muted leading-6">I used predictions from JPL and ESA to test one idea. If observers measure the first shadow, can they help another camera catch the next two? This is a simulation. No field observation or external review has confirmed it.</p></div>
+<div class="flex gap-6 mt-6 text-sm text-mint items-center flex-wrap"><a href="#line" class="bg-mint text-[#081521] font-semibold px-5 py-3 rounded-full">Try the experiment ↓</a><a class="underline" href="../media/two-models.jpg">View the comparison graphic ↗</a></div>
+</section>
+<section class="border-t border-white/15 py-10 sm:py-14" id="line">
+<p class="text-mint text-xs font-mono tracking-widest">01 &nbsp; / &nbsp; THE DISAGREEMENT</p>
+<h2 class="mt-4 mb-5 text-4xl sm:text-5xl tracking-[-.055em] font-medium">Seven cameras, 1.8 kilometres.</h2>
+<p class="text-muted text-lg max-w-3xl">Imagine seven tripods, 300 metres apart. Each turns twice to follow a new star. Slide between the two calculations to see which tripod catches all three. The glowing segments show where each camera works.</p>
+<div class="mt-8 bg-[#0e182a] border border-white/15 rounded-2xl p-4 sm:p-8">
+<div class="flex flex-wrap gap-3 items-center justify-between">
+<output for="mix size" id="winner" class="text-xl sm:text-3xl tracking-tight font-semibold text-mint"></output>
+<span class="flex gap-2 text-sm text-muted items-center"><label for="size">Disk diameter</label><select id="size" class="border border-white/35 bg-[#0c1524] rounded-lg text-white h-10 px-3 font-semibold"><option value="340">340 m</option><option value="300">300 m</option><option value="250">250 m</option></select></span></div>
+<canvas role="img" aria-label="Intervals where each of seven cameras has three alignments. Use the model slider below to read the results." id="traces" class="mt-4 block w-full h-[282px] sm:h-[322px]"></canvas>
+<div class="flex justify-between items-center gap-4 text-sm font-semibold">
+<button id="left" class="underline underline-offset-4 py-2">JPL</button><label for="mix" id="blend" class="font-mono text-xs text-muted text-center">Model position</label><button id="right" class="underline underline-offset-4 py-2">ESA fit</button></div>
+<input type="range" id="mix" min="0" max="1000" value="500" step="1" aria-label="Interpolation from JPL to ESA fit" class="block w-full h-10 accent-mint">
+<div class="grid sm:grid-cols-2 gap-4 sm:gap-10 text-sm leading-6 mt-3 pt-4 border-t border-white/15"><p id="hits" class="text-white"></p><p class="text-muted">The slider joins predicted offsets in a straight line. An updated orbit can fall outside it. The scale gives no probability of success.</p></div>
+<button id="gap" class="mt-4 py-3 px-4 rounded-full font-semibold text-sm bg-mint text-[#081521] hover:bg-white">Find a gap with a smaller asteroid ↗</button>
+</div>
+<p class="text-sm text-muted leading-6 mt-5 max-w-4xl">This example uses Gaia, a vacuum and seven sampled surface heights. With a 340 m disk, at least one camera has a triple alignment everywhere along the slider. At 300 m there are gaps. Real asteroid shape, rotation, timing and visibility matter. <a class="underline" href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis/network">See the interval calculation.</a></p></section>
+<section class="py-10 sm:py-14 border-t border-white/15" id="forecast">
+<p class="text-mint text-xs tracking-widest font-mono">02 &nbsp; / &nbsp; THE FIRST 58 MILLISECONDS</p>
+<h2 class="mt-4 mb-5 text-4xl sm:text-5xl tracking-[-.055em] font-medium">A stopwatch won’t be enough.</h2>
+<p class="text-muted text-lg max-w-3xl">The first star could dip for about a twentieth of a second. To improve the forecast, a separate, denser team would have to recover <strong class="text-white">both when the shadow passed and how far its centre lay to one side</strong>. One camera can’t usually tell which side.</p>
+<div class="grid md:grid-cols-[1fr_1.4fr] gap-7 md:gap-14 mt-8 p-5 sm:p-8 bg-[#0e182a] border border-white/15 rounded-2xl">
+<div><h3 class="text-xl font-semibold tracking-tight">First shadow measurements</h3>
+<div class="flex gap-2 items-center justify-between flex-wrap mt-6"><label class="flex items-center gap-2"><input id="useAxis" type="checkbox" checked class="size-5 accent-mint">Signed centre</label><output id="axisVal" for="axis" class="font-mono text-mint"></output></div>
+<input type="range" min="10" max="150" step="5" value="20" class="w-full h-10 accent-mint disabled:opacity-40" id="axis" aria-label="Centre measurement RMS error in metres">
+<div class="flex gap-2 items-center justify-between flex-wrap mt-2"><label class="flex items-center gap-2"><input id="useTime" type="checkbox" checked class="size-5 accent-mint">Midtime</label><output id="timeVal" for="time" class="font-mono text-mint"></output></div>
+<input type="range" min="5" max="100" step="5" value="10" id="time" aria-label="Timing RMS error in milliseconds" class="w-full h-10 accent-mint disabled:opacity-40">
+<p class="text-sm text-muted leading-6">Assumed measurement errors, RMS. Uncheck either input to remove it.</p></div>
+<div><h3 class="text-xl font-semibold tracking-tight">Later shadow uncertainty</h3><p class="text-sm text-muted mt-1.5">Orbit contribution only, across each star’s path</p>
+<div id="forecastBars" aria-live="polite"></div></div></div>
+<div class="grid md:grid-cols-2 gap-6 sm:gap-10 mt-8 leading-7">
+<p>With a 20 m centre measurement and 10 ms timing, the model’s later orbital errors fall to about <strong class="text-mint">18 m RMS</strong>. With timing alone they stay above 330 m. These measurements are hypothetical. The seven tripods above cannot guarantee them. A <a class="underline" href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis/calibration">49-camera simulation</a> reaches both targets for a centred ellipse and fails both for a displaced one.</p>
+<p class="text-muted">The calculator uses a reconstruction of JPL’s orbit uncertainty. Position errors of the stars, the shape of Apophis and Earth’s rotation can still dominate. This experiment changes no present-day orbit data. <a class="underline" href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis/orbit">Inspect the checks.</a></p></div>
+</section>
+<section id="review" class="py-10 sm:py-14 border-t border-white/15">
+<p class="text-mint font-mono tracking-widest text-xs">03 &nbsp; / &nbsp; THE CROSS-CHECK</p>
+<h2 class="mt-4 mb-5 text-4xl sm:text-5xl tracking-[-.055em] font-medium">Two models. One rehearsal.</h2>
+<div class="grid md:grid-cols-2 gap-6 sm:gap-10 text-lg leading-7 text-muted"><p>I gave the JPL calculation the first shadow’s offset and timing from the ESA fit. I kept the other two shadow offsets out of the update. In that test their disagreements fell from <strong class="text-white">1,291 and 1,207 m</strong> to about <strong class="text-white">one metre each</strong>.</p>
+<p>That agreement uses exact synthetic inputs and shared star positions. It says little about real metre-level performance. Comparing the fit against ESA’s own observatory predictions shows discrepancies of tens of metres. A <a class="underline" href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis/control">third service, Miriade with ASTORB</a>, gave a very different direction. The cause remains open.</p></div>
+<p class="mt-6 text-muted leading-7 max-w-3xl"><strong class="text-white">The final star is a clock in its own right.</strong> RT Aurigae pulses every 3.73 days. Two timing formulas place the crossing near its bright phase, with hours of uncertainty. <a href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis/stars" class="underline">Check the Cepheid calculation.</a></p>
+<div class="mt-8 flex flex-wrap gap-3 text-sm font-semibold"><a class="bg-mint text-[#081521] px-5 py-3 rounded-full" href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis/independent">ESA reconstruction ↗</a><a class="border border-white/30 px-5 py-3 rounded-full" href="https://github.com/Kapersky1337/sky-crossings/blob/main/apophis/priority.md">Earlier work ↗</a><a class="border border-white/30 px-5 py-3 rounded-full" href="https://github.com/Kapersky1337/sky-crossings/issues">Challenge the result ↗</a></div>
+</section>
+<footer class="border-t border-white/15 text-sm leading-6 text-muted py-8"><p class="text-white">Zeel Patel · 28 December 2026 · Independent analysis · Asteroid illustration</p><p class="mt-2">Observing sites remain unconfirmed. Data from ESA NEOCC, JPL Horizons, Gaia, Hipparcos, Copernicus and NGA. <a class="underline" href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis">Data, credits and limitations</a> · <a class="underline" href="../media/three-blinks.mp4">28-second film</a></p></footer>
+</main><script></script></body></html>

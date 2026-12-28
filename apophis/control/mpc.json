@@ -1,0 +1,100 @@
+{
+  "sso": {
+    "num": 99942,
+    "name": "Apophis",
+    "type": "asteroid",
+    "parameters": {
+      "source": "MPCORB",
+      "author": "Pan",
+      "physical_model": "",
+      "diameter": 0.0,
+      "number_observations": 9417,
+      "number_oppositions": 13,
+      "ceu": 0.5,
+      "ceu_rate": 0.0,
+      "orbital_period": 5.6471059643818835,
+      "mass": 0.0,
+      "absolute_magnitude": 19.0,
+      "dynamical_class": "NEA>Aten",
+      "taxonomy": {
+        "class": "?",
+        "complex": "?",
+        "scheme": "?"
+      }
+    }
+  },
+  "coosys": {
+    "epoch": "J2000",
+    "equinox": "J2000",
+    "system": "eq_ICRF"
+  },
+  "ephemeris": {
+    "time_scale": "UTC",
+    "planetary_theory": "INPOP21a",
+    "relativistic_perturbations": "yes",
+    "PPN_coordinate_system_beta_gamma": 1,
+    "PPN_coordinate_system_alpha": 0,
+    "coordinates": "spherical",
+    "reference_frame": {
+      "type": "astrometric J2000",
+      "plane": "equator",
+      "center": "geocenter"
+    }
+  },
+  "data": [
+    {
+      "Date": "2029-04-13T20:27:17.000",
+      "RA": "+10:56:15.73881",
+      "DEC": "+03:05:35.5805",
+      "Dobs": 0.32408243948996217E-3,
+      "VMag": 3.135267112134192,
+      "Phase": 39.764569404435001,
+      "Elong.": 140.22358792335356,
+      "dRAcosDEC": -1117.1216143537511,
+      "dDEC": 919.38331906337055,
+      "RV": -4.2921196685342062
+    },
+    {
+      "Date": "2029-04-13T20:27:27.000",
+      "RA": "+10:56:03.29759",
+      "DEC": "+03:08:08.9371",
+      "Dobs": 0.32379566828666216E-3,
+      "VMag": 3.1350880679383799,
+      "Phase": 39.827252774674676,
+      "Elong.": 140.16089948277093,
+      "dRAcosDEC": -1119.1463554664131,
+      "dDEC": 920.95743128951972,
+      "RV": -4.287182630344776
+    }
+  ],
+  "datacol": {
+    "Date": "Date",
+    "IAU_code": "IAU code of the observatory",
+    "RA": "Right ascension",
+    "DEC": "Declination",
+    "Dobs": "Range of target center to observer",
+    "VMag": "Apparent magnitude",
+    "Phase": "Phase angle",
+    "Elong.": "Sun elongation",
+    "dRAcosDEC": "Component of proper motion in right ascension corrected for the declination",
+    "dDEC": "Component of proper motion in declination",
+    "RV": "Radial velocity of target wrt observer"
+  },
+  "unit": {
+    "diameter": "km",
+    "ceu": "arsec",
+    "ceu_rate": "arcsec/day",
+    "orbital_period": "day",
+    "mass": "kg",
+    "absolute_magnitude": "mag",
+    "RA": "h",
+    "DEC": "deg",
+    "Dobs": "au",
+    "VMag": "mag",
+    "Phase": "deg",
+    "Elong.": "deg",
+    "dRAcosDEC": "arcsec/min",
+    "dDEC": "arcsec/min",
+    "RV": "km/s"
+  }
+}

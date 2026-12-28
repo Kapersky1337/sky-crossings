@@ -12,6 +12,10 @@ On 13 April 2029 UTC, three predicted stellar occultation tracks for Apophis pas
 
 [Move the camera](https://kapersky1337.github.io/sky-crossings/#test) · [How the prediction works](apophis/) · [A second calculation and an orbit stress test](apophis/check/)
 
+### Can the first shadow predict the next two?
+
+[Try the new experiment](https://kapersky1337.github.io/sky-crossings/experiment/). A [fit to ESA directions](apophis/independent/) reproduces the triple at a different location. The [first-event test](apophis/network/) explores whether a network could narrow the later forecasts. Read the [orbit analysis](apophis/orbit/), [star checks](apophis/stars/) and [priority search](apophis/priority.md). An independent observer has yet to confirm it.
+
 ### Two more checks anyone can inspect
 
 - [Earth is the ruler](https://kapersky1337.github.io/sky-crossings/apollo/). An Apollo 11 Earthrise scan puts a 60 mm catalogue entry to the test. The flight index says 250 mm. Scaling the Earth image with the high-resolution file metadata gives about 249 mm. [Sources](apollo/) and [full scan check](apollo/FULLSCAN.md).

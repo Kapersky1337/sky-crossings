@@ -2,6 +2,8 @@
 
 **Zeel Patel · 28 December 2026 · Exploratory prediction**
 
+**Update · 28 December 2026** · A [separate fit to ESA directions](independent/) finds a similar arrangement at a different point. Test a [seven-camera line](network/), inspect the [forecast model](orbit/) and [calibration failures](calibration/), read about [stellar variability](stars/) and check [earlier work](priority.md). A [third service gives a conflicting direction](control/). These are calculations by the same project. External confirmation is pending.
+
 [Interactive test](https://kapersky1337.github.io/sky-crossings/#test) · [Eight events](events.csv) · [Alternative fits](sensitivity.csv) · [Second implementation and orbit test](check/)
 
 A single model location in western Germany lies inside three nominal shadow bands on the night of the [safe 2029 Apophis flyby](https://science.nasa.gov/solar-system/asteroids/apophis-facts/). A camera must turn between events. Apophis stays luminous even if it blocks the entire star. What a high-speed instrument could record is a dip in their combined light.
@@ -47,5 +49,5 @@ Online queries can change. In a scratch copy, run probe.py to refresh the geocen
 
 - [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/manual.html) and NASA/JPL Solar System Dynamics. [Hipparcos new reduction, van Leeuwen 2007](https://doi.org/10.1051/0004-6361:20078357) via CDS VizieR I/311.
 - Data from the European Space Agency [Gaia](https://www.cosmos.esa.int/gaia) mission, processed by the Gaia Data Processing and Analysis Consortium with funding from national institutions participating in the Gaia Multilateral Agreement. [Gaia DR3](https://doi.org/10.1051/0004-6361/202243940).
-- [HYG Database v4.1](https://github.com/astronexus/HYG-Database) by David Nash and contributors. Extracted stellar coordinates, visual magnitudes and reduced background table. HYG adaptations, the Apophis visualisation and the film are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit Zeel Patel for the comparative work and the source teams for their data.
+- [HYG Database v4.1](https://github.com/astronexus/HYG-Database) by David Nash and contributors. Extracted stellar coordinates, visual magnitudes and reduced background table. HYG adaptations, the Apophis visualisation, comparison graphic and film are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit Zeel Patel for the comparative work and the source teams for their data.
 - [Open-Meteo elevation API](https://open-meteo.com/en/docs/elevation-api) using Copernicus GLO-90. [EGM96](https://cdn.proj.org/us_nga_egm96_15.tif) by NGA via PROJ. See the [Copernicus notice](check/#data) for the independent GLO-30 calculation.

@@ -44,7 +44,9 @@ We maximize that scalar over coherent perturbations. For each normalized ellipse
 | Constraints | Worst change in best attainable miss | Total upper estimate including nominal 1.87 m | Example movement of optimum |
 |---|---:|---:|---:|
 | Sky ellipses and ranges | 119.199 to 119.208 m | 121.083 m | 22.25 km |
-| Also range rates | 110.974 to 110.982 m | 112.857 m | 21.99 km |
+| Also range rates | 109.674 to 109.683 m | 111.557 m | 22.26 km |
+
+**Correction to the optional rate row in v1.0.0.** The earlier constraint differentiated the changing line of sight as well as the range. Projecting the velocity error onto the nominal sightline matches the archived Horizons rate scales to within 0.15% in [validation](../orbit/). This convention is inferred empirically. The [Horizons manual](https://ssd.jpl.nasa.gov/horizons/manual.html) describes quantity 39 without an explicit derivative. The main sky and range calculation is unchanged.
 
 The order of operations matters. The observer may move **after** the state error is chosen. A fixed station has no such protection. The apparent resilience of the three-way geometry depends on nearby parallel tracks. Moving tens of kilometres may invalidate the plane approximation, encounter sharply different terrain or put the optimum on inaccessible land. The 170 m circular radius is an illustration. Actual projected radii can differ. None of the envelopes accounts for all catalog, shape, surface or timing effects. This analysis makes no assertion that a common usable station exists.
 

@@ -5,11 +5,12 @@ Use Node.js 24 and npm in this directory. The browser checks and rendering need 
 ```sh
 npm install
 node build.mjs
+node plate.mjs
 node qa.mjs
 node render.mjs render
 ```
 
-Use a scratch copy. The build regenerates the main page. The final command regenerates the cover and silent 28-second film. Frames are 1080 × 1920 at 24 fps. The checks open all three pages and exercise the sky chart, position and track shift controls and film. Pass a public site URL ending with a slash to qa.mjs for remote checks.
+Use a scratch copy. The build regenerates the main page and the Apophis experiment. The plate command renders the comparison graphic at 3200 × 2160 from the model table, using the existing rock illustration. The final command regenerates the cover and silent 28-second film. Frames are 1080 × 1920 at 24 fps. The checks open all four pages and exercise the sky chart, position and track shift controls and film. Pass a public site URL ending with a slash to qa.mjs for remote checks.
 
 The illustration is a procedural rock, unrelated to the measured shape or orientation of Apophis. The texture and relief are computed on a distorted ellipsoid with a depth buffer and directional shadows. To rebuild the optional WebP asset with Pillow installed, run the following commands here.
 

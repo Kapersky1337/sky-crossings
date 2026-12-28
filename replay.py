@@ -11,7 +11,11 @@ def check(work):
         subprocess.run([sys.executable,path.name],cwd=path.parent,check=True)
     def read(file):
         with (work/file).open() as f:return list(csv.DictReader(f))
-    for path in ['apophis/report.py','apophis/sky.py','apophis/direct.py','apophis/check/check.py','apollo/replay.py','fireball/stereo.py']:
+    for path in ['apophis/report.py','apophis/sky.py','apophis/direct.py','apophis/check/check.py',
+                 'apophis/stars/catalog_checks.py','apophis/independent/validate.py',
+                 'apophis/control/control.py','apophis/orbit/validation.py','apophis/network/test_line.py',
+                 'apophis/network/experiment.py','apophis/calibration/recover.py',
+                 'apollo/replay.py','fireball/stereo.py']:
         run(path)
     events=read('apophis/events.csv')
     assert len(events)==8

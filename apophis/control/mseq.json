@@ -1,0 +1,185 @@
+{
+  "sso": {
+    "num": 99942,
+    "name": "Apophis",
+    "type": "asteroid",
+    "parameters": {
+      "source": "ASTORB",
+      "author": "L.H. Wasserman",
+      "physical_model": "",
+      "diameter": 0.0,
+      "number_observations": 9419,
+      "orbital_arc": 6599,
+      "ceu": 0.57999999999999996E-2,
+      "ceu_rate": 0.82000000000000001E-4,
+      "orbital_period": 323.5331104576083,
+      "mass": 0.0,
+      "absolute_magnitude": 19.0,
+      "dynamical_class": "NEA>Aten",
+      "taxonomy": {
+        "class": "?",
+        "complex": "?",
+        "scheme": "?"
+      }
+    }
+  },
+  "coosys": {
+    "epoch": "J2000",
+    "equinox": "J2000",
+    "system": "eq_ICRF"
+  },
+  "ephemeris": {
+    "time_scale": "UTC",
+    "planetary_theory": "INPOP21a",
+    "relativistic_perturbations": "yes",
+    "PPN_coordinate_system_beta_gamma": 1,
+    "PPN_coordinate_system_alpha": 0,
+    "coordinates": "spherical",
+    "reference_frame": {
+      "type": "astrometric J2000",
+      "plane": "equator",
+      "center": "geocenter"
+    }
+  },
+  "data": [
+    {
+      "Date": "2026-12-26T00:00:00.000",
+      "RA": "+21:32:36.33695",
+      "DEC": "-14:36:41.5627",
+      "Dobs": 1.022241471002302,
+      "VMag": 20.829452863765695,
+      "Phase": 63.994688906465647,
+      "Elong.": 46.912454694870156,
+      "dRAcosDEC": 3.1607450254042924,
+      "dDEC": 0.88565977452640299,
+      "RV": -7.3205416839445441
+    },
+    {
+      "Date": "2027-04-05T00:00:00.000",
+      "RA": "+04:57:04.24584",
+      "DEC": "+19:32:49.6698",
+      "Dobs": 1.1299273663127003,
+      "VMag": 21.400787017447268,
+      "Phase": 53.74671023365984,
+      "Elong.": 60.610687502157539,
+      "dRAcosDEC": 2.2763025775955477,
+      "dDEC": 0.29296852272145796,
+      "RV": 6.5145412344504967
+    },
+    {
+      "Date": "2027-07-14T00:00:00.000",
+      "RA": "+10:45:16.15990",
+      "DEC": "+08:13:34.7159",
+      "Dobs": 1.2899701943858102,
+      "VMag": 21.402545796842368,
+      "Phase": 50.977114825272722,
+      "Elong.": 48.658913295024902,
+      "dRAcosDEC": 2.0174994806922499,
+      "dDEC": -0.7073487135987554,
+      "RV": -3.5232935525840587
+    },
+    {
+      "Date": "2027-10-22T00:00:00.000",
+      "RA": "+17:04:13.97361",
+      "DEC": "-20:30:20.0938",
+      "Dobs": 0.63951792778408989,
+      "VMag": 20.629613927151869,
+      "Phase": 91.019248838287439,
+      "Elong.": 49.01301944564252,
+      "dRAcosDEC": 2.7086298644585791,
+      "dDEC": -0.40316696643657596,
+      "RV": -15.14297743056343
+    },
+    {
+      "Date": "2028-01-30T00:00:00.000",
+      "RA": "+02:34:26.80253",
+      "DEC": "+04:48:32.0870",
+      "Dobs": 0.35381069656372716,
+      "VMag": 19.329740043061275,
+      "Phase": 71.48445536074837,
+      "Elong.": 88.601592093234871,
+      "dRAcosDEC": 2.7805574990339728,
+      "dDEC": 1.0828176902222202,
+      "RV": 5.7693006650219667
+    },
+    {
+      "Date": "2028-05-09T00:00:00.000",
+      "RA": "+08:14:31.62185",
+      "DEC": "+18:32:36.8632",
+      "Dobs": 0.68818506357772835,
+      "VMag": 20.666119427784093,
+      "Phase": 67.712579331162317,
+      "Elong.": 73.179711545424524,
+      "dRAcosDEC": 1.7833258872352102,
+      "dDEC": -0.20355791498093653,
+      "RV": 2.0403883258297348
+    },
+    {
+      "Date": "2028-08-17T00:00:00.000",
+      "RA": "+12:07:42.81355",
+      "DEC": "+06:44:47.8796",
+      "Dobs": 0.35062210481851358,
+      "VMag": 21.717092220550271,
+      "Phase": 128.91939823949895,
+      "Elong.": 35.449445117584602,
+      "dRAcosDEC": -0.20104282934994808,
+      "dDEC": 0.24276780888204916,
+      "RV": -10.606601372420297
+    },
+    {
+      "Date": "2028-11-25T00:00:00.000",
+      "RA": "+11:02:24.27179",
+      "DEC": "-01:15:05.3598",
+      "Dobs": 0.42904458694695524,
+      "VMag": 19.865889582184817,
+      "Phase": 79.025673118982155,
+      "Elong.": 75.71601737377884,
+      "dRAcosDEC": 1.222430079151885,
+      "dDEC": -0.72546973647353485,
+      "RV": 0.1100764731043157
+    },
+    {
+      "Date": "2029-03-05T00:00:00.000",
+      "RA": "+13:55:27.56504",
+      "DEC": "-26:52:53.7208",
+      "Dobs": 0.14419492933693195,
+      "VMag": 16.753820705403573,
+      "Phase": 47.266250565329109,
+      "Elong.": 126.60336820805759,
+      "dRAcosDEC": 0.58593520211652994,
+      "dDEC": -0.43307739584868843,
+      "RV": -6.760883845430155
+    }
+  ],
+  "datacol": {
+    "Date": "Date",
+    "IAU_code": "IAU code of the observatory",
+    "RA": "Right ascension",
+    "DEC": "Declination",
+    "Dobs": "Range of target center to observer",
+    "VMag": "Apparent magnitude",
+    "Phase": "Phase angle",
+    "Elong.": "Sun elongation",
+    "dRAcosDEC": "Component of proper motion in right ascension corrected for the declination",
+    "dDEC": "Component of proper motion in declination",
+    "RV": "Radial velocity of target wrt observer"
+  },
+  "unit": {
+    "diameter": "km",
+    "orbital_arc": "days",
+    "ceu": "arsec",
+    "ceu_rate": "arcsec/day",
+    "orbital_period": "day",
+    "mass": "kg",
+    "absolute_magnitude": "mag",
+    "RA": "h",
+    "DEC": "deg",
+    "Dobs": "au",
+    "VMag": "mag",
+    "Phase": "deg",
+    "Elong.": "deg",
+    "dRAcosDEC": "arcsec/min",
+    "dDEC": "arcsec/min",
+    "RV": "km/s"
+  }
+}

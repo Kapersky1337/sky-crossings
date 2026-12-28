@@ -18,7 +18,7 @@
 <h1 class="mt-6 mb-6 text-[clamp(2.85rem,10vw,6.1rem)] lg:text-[clamp(4rem,7.2vw,6.25rem)] leading-[.98] font-semibold tracking-[-.075em]">One asteroid.<br><em class="text-mint font-serif text-[1.27em] tracking-[-.045em] font-normal">Three blinks?</em></h1>
 <p class="max-w-[30rem] text-lg sm:text-[22px] leading-[1.4] text-[#d8e3f4]">On Friday the 13th, a camera in western Germany could catch Apophis blocking three different stars in 107 minutes.</p>
 <div class="flex gap-4 items-center flex-wrap mt-7"><button id="play" class="rounded-full bg-mint text-[#0b1320] py-3 px-5 sm:px-6 text-[15px] font-bold hover:bg-white">▶ &nbsp; Watch 28 s</button><a href="#test" class="text-sm font-semibold underline">Move the camera ↓</a></div>
-<p class="text-sm text-[#b4bfd3] mt-6 max-w-md leading-6">A testable prediction. The orbit is still too uncertain to choose an observing site.</p></div>
+<p class="text-sm text-[#b4bfd3] mt-6 max-w-md leading-6">A testable prediction. The orbit is still too uncertain to choose an observing site.</p><a class="inline-flex gap-2 items-center text-mint font-medium mt-4" href="experiment/">New study · Test seven cameras ↗</a></div>
 <div class="relative -mx-5 sm:-mx-12 lg:-mx-16 lg:my-0 -mt-5"><canvas id="hero" aria-label="Illustration of an irregular rocky asteroid crossing a star field" role="img" class="block w-full" width="1330" height="1090"></canvas></div>
 </section>
 <section id="sky" class="pt-10 sm:pt-16 border-t border-white/15">
@@ -46,7 +46,7 @@
 <div><div class="flex gap-3 items-baseline"><strong class="text-6xl sm:text-7xl font-semibold tracking-tight text-mint" id="score" aria-live="polite"></strong><span class="text-muted">modelled dips</span></div><div id="blinks" class="my-5"></div>
 <label for="shift" class="flex gap-2 justify-between text-sm items-center"><span>Shift only the second shadow</span><output id="amount" class="font-mono text-mint"></output></label>
 <input type="range" id="shift" min="-1200" max="1200" step="10" value="0" class="w-full accent-mint h-10">
-<p class="text-sm leading-6 text-muted">This changes one cross-track offset to test sensitivity. A real orbit change affects all three. Each trace shows 300 ms around a possible dip. The model assumes an opaque 340 m disk and instantaneous exposures. Apophis itself stays bright.</p></div></div>
+<p class="text-sm leading-6 text-muted">This changes one cross-track offset to test sensitivity. A real orbit change affects all three. Each trace shows 300 ms around a possible dip. The model assumes an opaque 340 m disk and instantaneous exposures. Apophis itself stays bright. The third target, RT Aur, pulsates. Its actual dip could differ from the example.</p></div></div>
 </section>
 <section class="py-12 sm:py-16 mt-10 sm:mt-16 border-y border-white/15" id="limits">
 <p class="font-mono text-xs tracking-widest text-mint">03 &nbsp; / &nbsp; THE UNCERTAINTY</p>
@@ -58,7 +58,7 @@
 <div class="flex justify-between gap-2 mt-4"><span>Largest projected 3σ semiaxis</span><span>2,585 m</span></div><div class="h-2 bg-[#ffc58e] w-full mt-1"></div></div>
 <p>Even the smallest of the three projected minor semiaxes is about 837 m. These are uncertainty scales perpendicular to the sightline. A location that works for the nominal orbit can miss all three.</p></div>
 <div><p>Two calculations give compatible alignments. One projects the asteroid from the centre of Earth. The other asks JPL Horizons what a camera at the model location would see. Both use orbit solution 220. A <a class="underline" href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis/check">separate sensitivity test</a> moves all three paths together. In one allowed example the best camera position moves 22 km.</p>
-<p class="mt-5">Hipparcos and Gaia both recover the pattern. One star, 48 Aurigae, has a poor Gaia astrometric fit. Earth rotation, terrain, asteroid shape and later orbit updates could change the result.</p>
+<p class="mt-5">A <a class="underline" href="experiment/">reconstruction using ESA predictions</a> also recovers a triple, about two kilometres away. Hipparcos and Gaia both recover the pattern. One star, 48 Aurigae, has a poor Gaia astrometric fit. Earth rotation, terrain, asteroid shape and later orbit updates could change the result.</p>
 <p class="mt-5">A second triple appears over water north of Scotland, and a bright pair crosses in Western Australia. Try them in the simulator. These are research leads awaiting outside review.</p></div>
 </div></section>
 <section class="py-12" id="more"><p class="text-mint text-xs tracking-widest font-mono">MORE FROM SKY CROSSINGS</p>
