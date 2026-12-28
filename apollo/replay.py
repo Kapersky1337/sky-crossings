@@ -23,6 +23,25 @@ def table(name,rows,write):
             writer=csv.DictWriter(f,fieldnames=rows[0],lineterminator='\n')
             writer.writeheader()
             writer.writerows(rows)
+    elif name=='matches.csv':
+        # SIFT descriptor ordering and RANSAC inliers vary between CPU builds.
+        # Compare every frame and the identified exposures, retaining the raw counts.
+        ref=read(name)
+        for old,new in zip(ref,rows,strict=True):
+            assert old['scan']==new['scan'] and int(old['frame'])==new['frame']
+            assert 0<=new['inliers']<=new['candidates']
+            assert abs(int(old['candidates'])-new['candidates'])<=max(3,.05*int(old['candidates']))
+            if any(int(old[k])!=new[k] for k in ('candidates','inliers')):
+                print('Feature-count difference',old,new)
+        for scan in {r['scan'] for r in ref}:
+            def leaders(data):
+                return sorted((r for r in data if r['scan']==scan),key=lambda r:-int(r['inliers']))[:2]
+            expected=leaders(ref)
+            actual=leaders(rows)
+            assert [int(r['frame']) for r in expected]==[int(r['frame']) for r in actual]
+            winner,runner=actual
+            assert winner['inliers']>1.7*runner['inliers']
+            assert winner['inliers']>.8*winner['candidates']
     else:
         assert read(name)==[{k:str(v) for k,v in row.items()} for row in rows], name
 

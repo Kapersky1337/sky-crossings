@@ -27,6 +27,10 @@ All 18 primary fits range from 64.641 to 65.317 px. They share a camera, process
 
 The [comparison](matches.csv) uses the two linked NSSDC GIFs as queries. Match SIFT features with a 0.72 nearest-neighbour ratio, then fit a rotation, translation and common scale with a 1.4-pixel RANSAC tolerance. Among the 18 candidates, frame 6552 has 297 inliers. The next highest, 6553, has 158. Within the five-frame window panorama 5454 through 5458, the corresponding NSSDC scan matches 5458 most strongly, with 377 inliers against 182 for 5457. These counts support the frame labels. They do not identify the lens or date by themselves.
 
+### Portability of the frame identification
+
+OpenCV 5.1 on macOS ARM and Linux x86 agreed on both winning frames and both runners-up. The 6552 inlier counts were 297 versus 158 on macOS and 306 versus 166 on Linux. Both gave 377 versus 182 for 5458. The reference CSV preserves the macOS counts. Feature extraction and robust fitting are sensitive to CPU builds. The replay reports all count differences, checks candidate counts for every frame, requires the same two leading frames in order, and tests for a winning margin over 1.7 times the runner-up and an inlier fraction above 80%. The image hashes and Earth-diameter measurements still require exact matches.
+
 ## How common is the discrepancy?
 
 [Mission page one](https://nssdc.gsfc.nasa.gov/imgcat/html/mission_page/EM_Apollo_11_page1.html) and [page two](https://nssdc.gsfc.nasa.gov/imgcat/html/mission_page/EM_Apollo_11_page2.html) link to 19 unique Apollo 11 Hasselblad frame IDs. All list 60 mm under the field of view label. The digitised [film index](https://an.rsl.wustl.edu/apollo/data/A11/resources/a11photidx.pdf) agrees on 12 and differs on seven. Frame 6552 is an additional record outside that list. The expanded sample contains eight differences among 20 records. The index values in [catalog.csv](catalog.csv) were read manually from the listed PDF pages. The pattern alone cannot identify how the online field was populated.
