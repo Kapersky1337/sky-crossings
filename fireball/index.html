@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One fireball, two tracks · Zeel Patel</title>
+<meta name="description" content="A Washington fireball seen by two weather satellites appears 20 kilometres off a published trajectory. Explore its path, pulse by pulse.">
+<meta property="og:title" content="One fireball, two tracks · Zeel Patel">
+<meta property="og:description" content="Look through two weather satellites at the same flash over Washington.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kapersky1337.github.io/sky-crossings/fireball/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080d18">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#080d18;--ink:#fbfcff;--ice:#69ebdd;--line:#27344b;--muted:#b5c2d5;--gold:#ffbf82;--card:#0e1828}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+h1,h2,p,figure{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--ice)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+main,header,footer{width:min(1192px,92%);margin:auto}
+header{min-height:80px;padding-block:20px;border-bottom:1px solid var(--line)}
+header>a:first-child{font-size:19px;text-decoration:none;font-weight:650;letter-spacing:-.6px}
+nav,figcaption,small{font-size:14px}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:6%;align-items:center}
+.hero{padding:48px 0 56px}
+.eyebrow,.measure,svg text,.datum{font:12px/1.5 ui-monospace,"SFMono-Regular",Menlo,monospace}
+.eyebrow{color:var(--ice);letter-spacing:1.5px;text-transform:uppercase}
+h1,h2,.big{font-weight:450;letter-spacing:-.065em;line-height:.99}
+h1{font-size:clamp(55px,7.1vw,99px);margin:32px 0 24px}
+h2{font-size:clamp(40px,4.4vw,66px);margin:18px 0 24px;max-width:800px}
+em{color:var(--ice);font-weight:400;font-family:Georgia,serif}
+.intro{font-size:clamp(19px,1.7vw,23px);max-width:530px;line-height:1.44;letter-spacing:-.4px;color:#dbe6f5}
+.body{color:var(--muted);max-width:62ch}
+.body+.body{margin-top:16px}
+.jump{color:var(--ice);display:inline-block;margin-top:32px}
+.plate{background:radial-gradient(ellipse at 55% 60%,#11233d 0%,#0d1727 64%);padding:20px;border:1px solid #24334a;border-radius:16px;min-width:0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-size:14px;fill:#c3d0df}
+svg .label{font:500 17px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.25px}
+svg .num{font-size:18px;fill:var(--ice);font-weight:600}
+svg .bright{fill:white}
+svg .aqua{fill:var(--ice)}
+svg .amber{fill:var(--gold)}
+svg .axis{font-size:13px;fill:#a4b6ce}
+figcaption,small{color:var(--muted);line-height:1.5}
+figcaption{padding:0 4px;margin-top:12px}
+.measure{color:#aabfd5;letter-spacing:.7px}
+nav.switch{display:flex;gap:4px;padding:4px;border-radius:10px;background:#060d19;width:fit-content}
+button{font:inherit;color:var(--muted);font-weight:550;cursor:pointer;background:none;border:0;border-radius:7px;padding:8px 16px;min-height:40px}
+button[aria-pressed=true]{color:#051821;background:var(--ice)}
+button[aria-pressed=false]:hover{background:#1d2d46;color:white}
+:focus-visible{outline:3px solid #ffbf82;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-bottom:48px}
+.big{font-size:clamp(44px,5.5vw,78px);font-variant-numeric:tabular-nums;display:block}
+.big span{font-size:.5em;letter-spacing:-.04em}
+.metrics p{padding-top:16px;color:var(--muted);max-width:280px}
+small{display:block}
+.key{width:12px;height:12px;border-radius:50%;display:inline-block;background:var(--ice);margin-right:8px}
+.key.b{background:var(--gold)}
+.keys{margin-top:28px;display:flex;gap:24px;color:#cad7e7;font-size:14px}
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.sources ul{list-style:none;padding:0;margin:0}
+.sources li{border-top:1px solid var(--line);padding:12px 0}
+.sources a{display:block}
+footer{font-size:14px;padding:28px 0 60px;color:var(--muted)}
+@media(max-width:850px){.grid,.sources{grid-template-columns:1fr;gap:32px}section{padding:48px 0}.hero{padding:40px 0}h1{font-size:clamp(56px,11vw,88px);margin:24px 0 20px}.jump{margin-top:16px}.plate{max-width:620px;width:100%;margin-inline:auto}.metrics{gap:16px}.big{font-size:clamp(33px,6vw,52px)}.metrics p{font-size:15px}}
+@media(max-width:560px){main,header,footer{width:91%}header{min-height:68px}header nav{gap:14px}.hero{padding:32px 0}.plate{padding:12px}.measure{font-size:11px}.plate .row{gap:8px}.plate .row>.measure{display:none}nav.switch{width:100%;justify-content:space-between}button{flex:1;padding:8px 6px}.metrics{display:block;margin-bottom:28px}.metrics>div{display:grid;grid-template-columns:1fr 1.45fr;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.metrics p{padding:0}.big{font-size:clamp(36px,9vw,48px)}.keys{gap:16px}figcaption{font-size:13px}svg .label{font-size:19px}svg .axis{font-size:16px}svg .num{font-size:21px}svg text{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a href="https://github.com/Kapersky1337">Zeel Patel</a><nav aria-label="Page"><a href="#stereo">Stereo</a><a href="#evidence">Evidence ↓</a></nav></header>
+<main>
+<section class="hero grid">
+<div>
+<p class="eyebrow">Washington, USA · 14 Aug 2026</p>
+<h1>One fireball.<br><em>Two tracks.</em></h1>
+<p class="intro">Hundreds of people saw a fireball blaze across the Pacific Northwest. Two weather satellites caught it too. My reconstruction puts the brightest burst <strong>20&nbsp;km from the NASA Skyfalls path.</strong></p>
+<a class="jump" href="#stereo">Look through both satellites ↓</a>
+</div>
+<figure>
+<div class="plate">
+<div class="row"><span class="measure">SIDE VIEW</span><nav class="switch" aria-label="Choose the pulse"><button type="button" data-pulse="precursor" aria-pressed="false">First flash</button><button type="button" data-pulse="main" aria-pressed="true">Main flash</button></nav></div>
+<svg id="profile" role="img" aria-label="Side view of the Skyfalls path and the two satellite estimates" viewBox="0 0 460 432"></svg>
+<p class="measure" id="readout" role="status"></p>
+</div>
+<figcaption>North is to the right. The white line connects the two positions published by <a href="https://fireballs.ndc.nasa.gov/skyfalls/events/20260814-074833/">NASA Skyfalls</a>. The dotted connector marks the shortest gap in three dimensions.</figcaption>
+</figure>
+</section>
+<section class="grid" id="stereo">
+<div>
+<p class="eyebrow">01 &nbsp; A second pair of eyes</p>
+<h2>Lightning sensors caught a meteor.</h2>
+<p class="body">A weather satellite assumes a flash is near the tops of clouds. A fireball can burn much higher. Each satellite therefore marks the flash in a different place on the map.</p>
+<p class="body">Trace both views back toward space. Where the lines come closest, the midpoint gives an estimate of the burst’s position.</p>
+<div class="keys"><span><span class="key"></span>GOES-18</span><span><span class="key b"></span>GOES-19</span></div>
+</div>
+<figure>
+<div class="plate">
+<div class="row"><span class="measure">MAIN FLASH</span><nav class="switch" aria-label="Choose a view"><button type="button" data-view="18" aria-pressed="false">West</button><button type="button" data-view="both" aria-pressed="true">Both</button><button type="button" data-view="19" aria-pressed="false">East</button></nav></div>
+<svg id="rays" viewBox="0 0 460 310" role="img" aria-label="An east to west projection of lines through two satellite detections"></svg>
+<p class="body" id="note" role="status"></p>
+</div>
+<figcaption>East is to the right. The circles near the bottom show where the satellites initially place the flash. Both diagrams show a projection of the same three-dimensional calculation.</figcaption>
+</figure>
+</section>
+<section>
+<p class="eyebrow">02 &nbsp; Three different distances</p>
+<h2>What agrees, what doesn’t.</h2>
+<div class="metrics">
+<div><strong class="big">0.68 <span>km</span></strong><p>Closest separation between the two satellite sightlines.</p></div>
+<div><strong class="big">1.83 <span>km</span></strong><p>Distance to the peak reported by US government sensors in the JPL catalogue.</p></div>
+<div><strong class="big" style="color:var(--ice)">20.4 <span>km</span></strong><p>Distance to the nearest point on the straight Skyfalls segment.</p></div>
+</div>
+<p class="body">The first number measures how closely the two rays pass each other. Both satellites can share errors, so their agreement alone cannot tell us how accurate the height is.</p>
+</section>
+<section class="grid">
+<div>
+<p class="eyebrow">03 &nbsp; A harder test</p>
+<h2>What if we skip the average?</h2>
+<p class="body">Test each of the 439 accepted group centres on its own. Even the closest viewing line misses the published segment by 16.1 km. Neighbouring readings often come from the same detector pixels.</p>
+<p class="body">A separate check using only the brightest group on each satellite gives a gap of 20.2 km. Raising or lowering the assumed cloud surface by 3 km gives gaps from 17.9 to 22.9 km.</p>
+</div>
+<figure>
+<div class="plate">
+<p class="measure">DISTANCE TO THE SKYFALLS LINE &nbsp; / &nbsp; KM</p>
+<svg id="scatter" viewBox="0 0 460 262" role="img" aria-label="439 lines of sight measured in kilometres from the Skyfalls segment. The nearest is 16.08 km."></svg>
+<div class="keys"><span><span class="key"></span>317 from GOES-18</span><span><span class="key b"></span>122 from GOES-19</span></div>
+</div>
+<figcaption>One dot per group. The horizontal axis shows time in seconds relative to 07:48:36 UTC. <a href="rays.csv">Get the 439 distances</a>.</figcaption>
+</figure>
+</section>
+<section id="evidence">
+<p class="eyebrow">04 &nbsp; Evidence and limits</p>
+<h2>Check the reconstruction.</h2>
+<div class="sources">
+<div><p class="body">Skyfalls combined camera images, eyewitness accounts and satellite data. This is a new calculation using some of the same observations. <a href="https://arxiv.org/abs/2609.06745">Earlier research</a> already noted that two reported speeds disagree.</p>
+<p class="body">The two views support a lower flash than the published segment suggests. Large detector pixels, navigation errors and different luminous fragments could matter. The original camera fits would help explain the gap. These data cannot settle the speed or identify a landing site.</p>
+<p class="body">Zeel Patel · 28 December 2026<br>Self-published. External scientific review pending.</p></div>
+<ul>
+<li><a href="https://github.com/Kapersky1337/sky-crossings/tree/main/fireball/">Methods, source files and replay code ↗</a></li>
+<li><a href="solutions.csv">Two flashes and sensitivity tests ↓</a></li>
+<li><a href="frames.csv">Nine simultaneous 50 ms intervals ↓</a></li>
+<li><a href="https://fireballs.ndc.nasa.gov/skyfalls/events/20260814-074833/">Original NASA Skyfalls event ↗</a></li>
+<li><a href="https://ssd-api.jpl.nasa.gov/fireball.api?date-min=2026-08-14&amp;date-max=2026-08-14T23:59:59&amp;vel-comp=true">JPL government sensor report ↗</a></li>
+<li><a href="sources.csv">NOAA satellite archive links and checksums ↓</a></li>
+</ul>
+</div>
+</section>
+</main>
+<footer><a href="../">← Sky Crossings</a><a href="https://github.com/Kapersky1337/sky-crossings/issues">Send a correction ↗</a></footer>
+<script>
+const data={"sky":[[0.0,-0.0,77.9],[0.301497,49.045572,45.312524]],"precursor":{"point":[4.005388,19.415641,40.4826],"near":[0.188923,30.732809,57.480121],"lat":47.5855161,"lon":-119.3590873,"alt":40.5132487,"gap":20.7740062,"sat18":[[23.328372,64.423362,9.219836],[-13.2327,-20.461911,68.866953]],"sat19":[[-61.566973,68.865674,8.914584],[31.576474,-1.625889,53.414449]]},"main":{"point":[1.323646,33.145555,31.416378],"near":[0.273093,44.42494,48.382623],"lat":47.7086534,"lon":-119.3944484,"alt":31.5023229,"gap":20.4005311,"sat18":[[14.720013,64.104505,9.249003],[-21.819372,-20.786756,68.900885]],"sat19":[[-46.059294,69.224324,9.040491],[47.061968,-1.288696,53.552788]]},"dots":[[18,-0.33203,18.6298],[18,-0.32974,20.7569],[18,-0.32784,18.7259],[18,-0.32593,20.7556],[18,-0.32402,20.7549],[18,-0.25841,20.7569],[18,-0.25612,20.7573],[18,-0.25421,20.7572],[18,-0.2523,20.7571],[18,-0.2504,20.7571],[18,-0.24849,20.7572],[18,-0.2462,20.7574],[18,-0.24429,20.7573],[18,-0.24239,20.7571],[18,-0.24048,20.7573],[18,-0.23857,20.7574],[18,-0.23628,18.7487],[18,-0.23438,18.7665],[18,-0.23247,18.9116],[18,-0.23056,18.7617],[18,-0.22865,18.8242],[18,-0.22636,18.8914],[18,-0.22446,20.7576],[18,-0.22255,20.7577],[18,-0.22064,20.7579],[18,-0.21873,19.2166],[18,-0.21645,19.1027],[18,-0.21454,19.1383],[18,-0.21263,19.3146],[18,-0.21072,20.7581],[18,-0.20844,19.2704],[18,-0.20653,19.3087],[18,-0.20462,19.2536],[18,-0.20271,19.1408],[18,-0.20081,19.2654],[18,-0.19852,19.1352],[18,-0.19661,19.1081],[18,-0.1947,19.1401],[18,-0.19279,19.2586],[18,-0.19089,19.0434],[18,-0.1886,19.305],[18,-0.18669,19.5703],[18,-0.18478,19.5948],[18,-0.18288,20.7516],[18,-0.18059,20.7593],[18,-0.17868,20.7502],[18,-0.17677,20.7563],[18,-0.17487,20.7489],[18,-0.17296,20.7564],[18,-0.17067,20.7476],[18,-0.16876,20.7595],[18,-0.16685,20.7462],[18,-0.16495,20.7567],[18,-0.16304,20.7449],[18,-0.16075,20.7568],[18,-0.15884,20.7435],[18,-0.15694,20.7568],[18,-0.15503,20.7422],[18,-0.15274,20.7566],[18,-0.15083,20.7567],[18,-0.14893,19.4608],[18,-0.14702,19.6577],[18,-0.14511,20.7541],[18,-0.14282,20.7571],[18,-0.14091,20.7531],[18,-0.13901,20.7571],[18,-0.1371,20.7518],[18,-0.13519,20.7569],[18,-0.1329,19.2471],[18,-0.13099,19.4834],[18,-0.12909,19.3101],[18,-0.12718,19.1727],[18,-0.12527,19.1794],[18,-0.12298,19.0875],[18,-0.12108,19.1323],[18,-0.11917,19.1496],[18,-0.11726,19.0938],[18,-0.11497,19.3334],[18,-0.11307,19.1625],[18,-0.11116,19.2619],[18,-0.10925,19.1395],[18,-0.10734,19.2232],[18,-0.10505,19.2696],[18,-0.10315,19.3534],[18,-0.10124,19.4666],[18,-0.09933,19.5073],[18,-0.09743,19.4954],[18,-0.09514,19.6468],[18,-0.09323,19.6009],[18,-0.09132,19.723],[18,-0.08941,19.6128],[18,-0.08751,19.5506],[18,-0.08522,19.595],[18,-0.08331,19.5691],[18,-0.0814,19.8177],[18,-0.0795,19.9266],[18,-0.07721,19.8119],[18,-0.0753,20.1227],[18,-0.07339,20.0327],[18,-0.07149,20.7548],[18,-0.06729,20.7582],[18,-0.06538,20.7445],[18,-0.06347,20.7553],[18,-0.06157,20.7431],[18,-0.05966,20.7553],[18,-0.05737,20.7418],[18,-0.05546,20.7556],[18,-0.05356,20.7403],[18,-0.05165,20.7554],[18,-0.04936,20.7541],[18,-0.04745,20.7557],[18,-0.04555,20.7528],[18,-0.04364,20.7554],[18,-0.04173,20.7514],[18,-0.03944,20.7557],[18,-0.03753,20.7501],[18,-0.03563,20.7557],[18,-0.03372,20.7488],[18,-0.03181,20.756],[18,-0.02952,20.7474],[18,-0.02762,20.7557],[18,-0.02571,20.7461],[18,-0.0238,20.7559],[18,-0.02189,20.7447],[18,-0.0196,20.7561],[18,-0.0177,20.7434],[18,-0.01579,20.7563],[18,-0.01388,20.742],[18,-0.01159,20.7561],[18,-0.00969,20.7407],[18,-0.00778,20.7562],[18,-0.00587,20.7393],[18,0.40956,21.8157],[18,0.41184,21.8158],[18,0.41375,21.816],[18,0.41566,21.8158],[18,0.41757,21.8157],[18,0.41947,21.8161],[18,0.42176,21.816],[18,0.42367,21.816],[18,0.42558,21.8156],[18,0.43168,21.8159],[18,0.43359,21.8159],[18,0.4355,20.4694],[18,0.4374,21.8162],[18,0.43969,21.8159],[18,0.4416,20.8047],[18,0.44351,20.7205],[18,0.44541,20.7556],[18,0.44732,21.816],[18,0.44961,20.8929],[18,0.45152,20.6507],[18,0.45342,20.6426],[18,0.45533,20.2854],[18,0.45724,20.3602],[18,0.45953,20.3776],[18,0.46144,20.2852],[18,0.46334,20.3073],[18,0.46525,20.2944],[18,0.46716,20.3136],[18,0.46945,20.2811],[18,0.47135,20.2823],[18,0.47326,20.2581],[18,0.47517,20.2711],[18,0.47746,20.2532],[18,0.47937,20.2681],[18,0.48127,20.2674],[18,0.48318,20.2752],[18,0.48509,20.2716],[18,0.48738,20.2764],[18,0.48928,20.2913],[18,0.49119,20.2864],[18,0.4931,20.2931],[18,0.49501,20.2942],[18,0.4973,20.2732],[18,0.4992,20.2868],[18,0.50111,20.298],[18,0.50302,20.3189],[18,0.50492,20.3354],[18,0.50721,20.3309],[18,0.50912,20.3523],[18,0.51103,20.3504],[18,0.51294,20.3577],[18,0.51522,20.3522],[18,0.51713,20.3747],[18,0.51904,20.3762],[18,0.52095,20.386],[18,0.52285,20.398],[18,0.52514,20.3817],[18,0.52705,20.3759],[18,0.52896,20.377],[18,0.53086,20.3802],[18,0.53277,20.3772],[18,0.53506,20.3861],[18,0.53697,20.3861],[18,0.53888,20.3954],[18,0.54078,20.4142],[18,0.54269,20.4193],[18,0.54498,20.436],[18,0.54689,20.4666],[18,0.54879,20.4772],[18,0.5507,20.4889],[18,0.55299,20.4861],[18,0.5549,20.5031],[18,0.5568,20.5001],[18,0.55871,20.5048],[18,0.56062,20.5052],[18,0.56291,20.506],[18,0.56482,20.5093],[18,0.56672,20.5217],[18,0.56863,20.5263],[18,0.57054,20.5333],[18,0.57283,20.5403],[18,0.57473,20.5346],[18,0.57664,20.533],[18,0.57855,20.5425],[18,0.58084,20.5516],[18,0.58274,20.5442],[18,0.58465,20.5637],[18,0.58656,20.5773],[18,0.58847,20.5687],[18,0.59076,20.5798],[18,0.59266,20.5766],[18,0.59457,20.5787],[18,0.59648,20.599],[18,0.59839,20.6173],[18,0.60068,20.6298],[18,0.60258,20.6166],[18,0.60449,20.6405],[18,0.6064,20.6385],[18,0.6083,20.6563],[18,0.61059,20.652],[18,0.6125,21.8027],[18,0.61441,20.6745],[18,0.61632,20.6769],[18,0.6186,20.6851],[18,0.62051,20.7078],[18,0.62242,20.6947],[18,0.62433,20.7107],[18,0.62623,20.7119],[18,0.62852,20.7273],[18,0.63043,20.7261],[18,0.63234,20.7765],[18,0.63424,20.7558],[18,0.63615,20.7625],[18,0.63844,20.8045],[18,0.64035,20.8062],[18,0.64226,20.8216],[18,0.64416,20.8256],[18,0.64645,20.8669],[18,0.64836,20.8865],[18,0.65027,20.8929],[18,0.65217,20.893],[18,0.65408,20.9167],[18,0.65637,20.958],[18,0.65828,20.9683],[18,0.66018,20.9993],[18,0.66209,21.0213],[18,0.664,21.0615],[18,0.66629,21.0792],[18,0.6682,21.0959],[18,0.6701,21.1098],[18,0.67201,21.1511],[18,0.67392,21.1554],[18,0.67621,21.2046],[18,0.67811,21.26],[18,0.68002,21.2947],[18,0.68193,21.3057],[18,0.68422,21.3652],[18,0.68612,21.4137],[18,0.68803,21.4552],[18,0.68994,21.5235],[18,0.69185,21.546],[18,0.69414,21.5811],[18,0.69604,21.7866],[18,0.69795,21.7978],[18,0.69986,21.7971],[18,0.70177,21.7964],[18,0.70405,21.7957],[18,0.70596,21.795],[18,0.70787,21.7944],[18,0.70978,21.7937],[18,0.71206,21.793],[18,0.71397,21.7923],[18,0.71588,21.7917],[18,0.71779,21.791],[18,0.71969,21.7903],[18,0.72198,21.7896],[18,0.72389,21.789],[18,0.7258,21.7883],[18,0.72771,21.7876],[18,0.72961,21.7869],[18,0.7319,21.7863],[18,0.73381,21.7856],[18,0.73572,21.7849],[18,0.73763,21.7842],[18,0.73953,21.7836],[18,0.74182,21.7829],[18,0.74373,21.7822],[18,0.74564,21.7816],[18,0.74754,21.7992],[18,0.74983,21.7994],[18,0.75174,21.7978],[18,0.75365,21.7994],[18,0.75555,21.7965],[18,0.75746,21.7965],[18,0.75975,21.7951],[18,0.76166,21.7996],[18,0.76357,21.7938],[18,0.76547,21.7965],[18,0.76738,21.7924],[18,0.76967,21.7998],[18,0.77158,21.7911],[18,0.77348,21.7967],[18,0.77539,21.7897],[18,0.7773,21.797],[18,0.77959,21.7884],[19,-0.2359,20.3059],[19,-0.23399,18.0357],[19,-0.2317,20.3073],[19,-0.2298,20.3078],[19,-0.21606,20.3119],[19,-0.13061,21.1679],[19,-0.12832,21.1705],[19,-0.12642,21.168],[19,-0.12451,21.1677],[19,-0.1226,21.1703],[19,-0.1207,21.1679],[19,-0.11841,21.1705],[19,-0.1165,21.1679],[19,-0.11459,21.1677],[19,-0.11268,21.168],[19,-0.08865,21.1692],[19,0.44999,19.8163],[19,0.4519,19.9182],[19,0.45419,19.6171],[19,0.45609,19.6399],[19,0.458,19.7437],[19,0.45991,19.7403],[19,0.46182,19.8321],[19,0.46411,19.8107],[19,0.46601,19.8079],[19,0.46792,19.7752],[19,0.46983,19.7483],[19,0.47174,19.7568],[19,0.47403,19.7506],[19,0.47593,19.7454],[19,0.47784,19.7578],[19,0.47975,19.7836],[19,0.48166,19.7639],[19,0.48394,19.7748],[19,0.48585,19.8023],[19,0.48776,19.7933],[19,0.48967,19.7988],[19,0.49195,19.7975],[19,0.49386,19.7786],[19,0.49577,19.7585],[19,0.49768,19.7725],[19,0.49958,19.7674],[19,0.50187,19.7785],[19,0.50378,19.7968],[19,0.50569,19.7981],[19,0.5076,19.8073],[19,0.50988,19.7986],[19,0.51179,19.8051],[19,0.5137,19.8171],[19,0.51561,19.8167],[19,0.51751,19.8172],[19,0.5198,19.8296],[19,0.52171,19.8237],[19,0.52362,19.8239],[19,0.52552,19.8519],[19,0.52743,19.8573],[19,0.52972,19.8493],[19,0.53163,19.8471],[19,0.53353,19.8438],[19,0.53544,19.8503],[19,0.53735,19.8496],[19,0.53964,19.8483],[19,0.54155,19.8643],[19,0.54345,19.8943],[19,0.54536,19.9208],[19,0.54765,19.9344],[19,0.54956,19.945],[19,0.55146,19.9697],[19,0.55337,19.9693],[19,0.55528,19.9971],[19,0.55757,19.996],[19,0.55947,20.0347],[19,0.56138,20.0378],[19,0.56329,20.0327],[19,0.5652,20.0543],[19,0.56749,20.0648],[19,0.56939,20.0919],[19,0.5713,20.105],[19,0.57321,20.1179],[19,0.57512,20.1266],[19,0.5774,20.1517],[19,0.57931,20.168],[19,0.58122,20.1871],[19,0.58313,20.2364],[19,0.58541,20.2318],[19,0.58732,20.2654],[19,0.58923,20.3074],[19,0.59114,20.3501],[19,0.59304,20.3939],[19,0.59533,20.4251],[19,0.59724,20.5086],[19,0.59915,20.5113],[19,0.60106,20.55],[19,0.60296,20.5922],[19,0.60525,20.6751],[19,0.60716,20.7598],[19,0.60907,20.8287],[19,0.61098,20.8939],[19,0.61326,20.9608],[19,0.61517,21.1195],[19,0.61708,21.2142],[19,0.61899,21.4168],[19,0.62089,21.5475],[19,0.62318,21.6638],[19,0.62509,21.7639],[19,0.627,22.0757],[19,0.6289,22.0764],[19,0.63081,22.0769],[19,0.6331,22.0776],[19,0.63501,22.078],[19,0.63692,22.0787],[19,0.63882,22.0792],[19,0.64111,22.0799],[19,0.64302,22.0804],[19,0.64493,22.0637],[19,0.64683,22.0644],[19,0.65103,22.0655],[19,0.65294,22.066],[19,0.65484,22.0667],[19,0.65675,22.0672],[19,0.86771,16.079],[19,0.86962,16.0795]]}
+const el=id=>document.getElementById(id)
+const mint='#69ebdd',gold='#ffbf82',dark='#0a1222',grid='#2a3e54'
+const line=(x,y,x1,y1,stroke,width=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x1+'" y2="'+y1+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'
+const dot=(x,y,r,fill,stroke='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.8"/>'
+const label=(x,y,s,k='label',anchor='start')=>'<text x="'+x+'" y="'+y+'" class="'+k+'" text-anchor="'+anchor+'">'+s+'</text>'
+const glow=(x,y)=>dot(x,y,33,'#69ebdd0d')+dot(x,y,20,'#69ebdd15')+dot(x,y,11,'#69ebdd20')+dot(x,y,5,'white',mint)
+function profile(name){
+ const m=data[name],first=name==='precursor'
+ const X=q=>65+q[1]*4.15,Y=q=>374-q[2]*4.15
+ const a=data.sky[0],b=data.sky[1],p=m.point,n=m.near
+ let h=''
+ for(let k=0;k<=80;k+=20){
+  const y=374-k*4.15
+  h+=line(42,y,448,y,grid)+label(34,y+5,String(k),'axis','end')
+ }
+ h+=label(8,20,'km','axis')+label(42,405,'South','axis')+label(445,405,'North →','axis','end')
+ h+=line(193,400,234.5,400,'#c7d6e6',2)+label(241,405,'10 km','axis')
+ h+=line(X(a),Y(a),X(b),Y(b),'white',2.6)+dot(X(a),Y(a),4,dark,'white')+dot(X(b),Y(b),4,dark,'white')
+ h+=label(215,74,'NASA Skyfalls','label bright')+label(215,96,'published path','axis')
+ h+=line(213,102,182,118,'#b8cadc')+label(X(b)+13,Y(b)+6,'45.5 km','label bright')
+ h+=line(X(n),Y(n),X(p),Y(p),mint,2,'4 5')+dot(X(n),Y(n),3,mint)
+ const x=X(p),y=Y(p)
+ h+=label(x-15,y-29,m.gap.toFixed(1)+' km','num','end')
+ h+=glow(x,y)+label(x+16,y+6,first?'First flash':'Main flash','label aqua')+label(x+16,y+29,m.alt.toFixed(1)+' km high','axis')
+ el('profile').innerHTML=h
+ el('readout').textContent=m.lat.toFixed(3)+'° N   ·   '+(-m.lon).toFixed(3)+'° W   ·   '+m.alt.toFixed(1)+' km high'
+}
+function stereo(mode){
+ const m=data.main
+ const X=q=>241+q[0]*3.22,Y=q=>266-q[2]*3.22
+ let h=''
+ for(let k=0;k<=60;k+=20){h+=line(35,266-k*3.22,448,266-k*3.22,grid)+label(29,271-k*3.22,k,'axis','end')}
+ h+=label(4,38,'km','axis')+label(35,292,'West','axis')+label(448,292,'East →','axis','end')
+ for(const [sat,color] of [['18',mint],['19',gold]]){
+  if(mode!=='both'&&mode!==sat)continue
+  const [a,b]=m['sat'+sat]
+  h+=line(X(a),Y(a),X(b),Y(b),color,2.7)+dot(X(a),Y(a),5,dark,color)
+  h+=label(X(b),Y(b)-12,'GOES-'+sat,'label '+(sat==='18'?'aqua':'amber'),'middle')
+ }
+ if(mode==='both')h+=glow(X(m.point),Y(m.point))+label(X(m.point)+4,Y(m.point)-45,'31.5 km','num','start')
+ el('rays').innerHTML=h
+ el('note').textContent=mode==='both'?'The two directions together give a height of about 31.5 km.':'One satellite gives a direction. The flash could be anywhere along that line.'
+}
+function chart(){
+ let h=''
+ const X=t=>46+(t+.4)*295,Y=d=>221-d*8
+ for(let d=0;d<=25;d+=5)h+=line(43,Y(d),447,Y(d),grid)+label(33,Y(d)+5,d,'axis','end')
+ for(let t of [-.4,0,.4,.8])h+=label(X(t),246,t.toFixed(1),'axis','middle')
+ for(const [sat,t,d] of data.dots)h+=dot(X(t),Y(d),2.6,sat===18?mint+'aa':gold+'aa')
+ h+=line(385,97,420,99,'#ffbf82')+label(380,103,'closest ray 16.1 km','label amber','end')
+ el('scatter').innerHTML=h
+}
+function bind(k,start,draw){
+ const all=Array.from(document.querySelectorAll('[data-'+k+']'))
+ function update(val){for(const button of all)button.setAttribute('aria-pressed',String(button.dataset[k]===val));draw(val)}
+ for(const button of all)button.addEventListener('click',()=>update(button.dataset[k]))
+ update(start)
+}
+bind('pulse','main',profile)
+bind('view','both',stereo)
+chart()
+</script>
+</body></html>

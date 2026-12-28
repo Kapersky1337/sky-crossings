@@ -1,0 +1,58 @@
+import {chromium} from 'playwright'
+import {strict as assert} from 'node:assert'
+import {resolve} from 'node:path'
+import {createRequire} from 'node:module'
+const require=createRequire(import.meta.url)
+const base=process.argv[2]||'file://'+resolve('..')+'/'
+const b=await chromium.launch({channel:'chrome',headless:true})
+try{
+ for(const section of ['','apollo/','fireball/']){
+ const p=await b.newPage({reducedMotion:'reduce',viewport:{width:390,height:855}})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+r.url())})
+ const name=section.split('/')[0]||'main'
+ await p.goto(base+section+'index.html',{waitUntil:'networkidle'})
+ await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
+ for(const width of [320,390,768,1100,1360]){
+  await p.setViewportSize({width,height:855})
+  await p.waitForTimeout(100)
+  const over=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
+  assert.equal(over,0)
+  if(width===390||width===1360){
+   await p.screenshot({path:name+width+'.jpg',quality:87})
+   console.log(name,width,'axe',await p.evaluate(async()=> (await window.axe.run()).violations.map(v=>v.id+' '+v.nodes.slice(0,3).map(n=>n.target[0]))))
+  }
+ }
+ if(!section){
+ for(const section of ['sky','test'])await p.locator('#'+section).screenshot({path:name+section+'.jpg'})
+ const score=()=>p.locator('#score').innerText()
+ assert.equal(await score(),'3 / 3')
+ await p.locator('#shift').fill('800')
+ assert.equal(await score(),'2 / 3')
+ await p.locator('#reset').click()
+ await p.locator('#bands').click({position:{x:480,y:32}})
+ assert.equal(await score(),'0 / 3')
+ await p.keyboard.press('Home')
+ assert.equal(await score(),'3 / 3')
+ await p.locator('#region').selectOption('1')
+ assert.equal(await score(),'3 / 3')
+ await p.locator('#region').selectOption('2')
+ assert.equal(await score(),'2 / 2')
+ for(const [j,t] of ['20:27:17','21:41:55','22:13:52'].entries()){
+  await p.locator('#jump button').nth(j).click()
+  assert.equal(await p.locator('#clock').innerText(),t)
+ }
+ await p.locator('#sweep').click()
+ await p.waitForTimeout(180)
+ await p.locator('#sweep').click()
+ await p.locator('#play').click()
+ await p.waitForFunction(()=>document.querySelector('video').currentTime>.27,null,{timeout:35000})
+ await p.locator('#stop').click()
+ assert.equal(await p.locator('#video').evaluate(e=>e.paused),true)
+ }
+ assert.deepEqual(errors,[])
+ console.log('pass',name)
+ await p.close()
+ }
+}finally{await b.close()}

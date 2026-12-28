@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One asteroid. Three blinks? · Zeel Patel</title>
+<meta name="description" content="Could one camera in Germany catch Apophis hiding three stars in 107 minutes? Explore a prediction for 13 April 2029.">
+<meta property="og:type" content="article"><meta property="og:title" content="One asteroid. Three blinks?"><meta property="og:description" content="A Friday the 13th experiment by Zeel Patel. Move one camera across three projected shadows.">
+<meta property="og:image" content="https://kapersky1337.github.io/sky-crossings/media/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#080d18"><link rel="icon" href="data:,">
+<style>@font-face{font-family:DM;src:url(media/text.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:Instrument;src:url(media/display.woff2);font-style:italic;font-weight:400;font-display:swap}</style></head>
+<body class="bg-[#080d18] text-[#f4f7fa] font-sans antialiased [&_button]:cursor-pointer [&_a:hover]:underline [&_a]:underline-offset-4 [&_button:active]:scale-[.98] [&_button]:transition-transform [&_button]:duration-200 selection:bg-teal-800">
+<main class="max-w-[1320px] mx-auto px-5 sm:px-12 overflow-hidden">
+<header class="flex justify-between gap-3 py-5 sm:py-7 border-b border-white/15 items-center text-sm relative z-10">
+<a class="text-base sm:text-lg font-bold tracking-[-.045em] flex items-center gap-2" href="https://github.com/Kapersky1337"><svg aria-hidden="true" viewBox="0 0 36 32" class="w-8 h-8" fill="none" stroke="#70efdc" stroke-width="2"><ellipse rx="17" ry="6" cx="18" cy="16" transform="rotate(-39 18 16)"/><circle cx="18" cy="16" r="8"/><circle r="3" cx="5" cy="15" fill="#70efdc" stroke="none"/></svg>Zeel Patel</a>
+<nav aria-label="Investigations" class="flex items-center gap-5 sm:gap-8"><a class="hidden sm:block" href="#test">Simulator</a><a href="#more">More studies</a><button id="share" class="border border-white/30 px-3 sm:px-5 py-2 rounded-full hover:bg-white/10">Share ↗</button></nav></header>
+<div id="msg" role="status" class="fixed bottom-6 bg-white text-black py-3 px-6 z-40 shadow-xl left-1/2 -translate-x-1/2 rounded-lg empty:hidden"></div>
+<section class="relative lg:grid lg:grid-cols-[1.05fr_.95fr] pt-10 sm:pt-16 pb-9 lg:py-20 items-center">
+<div class="relative z-10 pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
+<p class="font-mono text-xs tracking-[.14em] text-mint uppercase">13 April 2029 &nbsp; / &nbsp; Apophis</p>
+<h1 class="mt-6 mb-6 text-[clamp(2.85rem,10vw,6.1rem)] lg:text-[clamp(4rem,7.2vw,6.25rem)] leading-[.98] font-semibold tracking-[-.075em]">One asteroid.<br><em class="text-mint font-serif text-[1.27em] tracking-[-.045em] font-normal">Three blinks?</em></h1>
+<p class="max-w-[30rem] text-lg sm:text-[22px] leading-[1.4] text-[#d8e3f4]">On Friday the 13th, a camera in western Germany could catch Apophis blocking three different stars in 107 minutes.</p>
+<div class="flex gap-4 items-center flex-wrap mt-7"><button id="play" class="rounded-full bg-mint text-[#0b1320] py-3 px-5 sm:px-6 text-[15px] font-bold hover:bg-white">▶ &nbsp; Watch 28 s</button><a href="#test" class="text-sm font-semibold underline">Move the camera ↓</a></div>
+<p class="text-sm text-[#b4bfd3] mt-6 max-w-md leading-6">A testable prediction. The orbit is still too uncertain to choose an observing site.</p></div>
+<div class="relative -mx-5 sm:-mx-12 lg:-mx-16 lg:my-0 -mt-5"><canvas id="hero" aria-label="Illustration of an irregular rocky asteroid crossing a star field" role="img" class="block w-full" width="1330" height="1090"></canvas></div>
+</section>
+<section id="sky" class="pt-10 sm:pt-16 border-t border-white/15">
+<div class="grid md:grid-cols-2 gap-4 sm:gap-12 mb-6">
+<div><p class="font-mono text-xs text-mint tracking-widest">01 &nbsp; / &nbsp; THE FLYBY</p>
+<h2 class="text-4xl sm:text-5xl font-medium tracking-[-.055em] mt-4">Follow the stars.</h2></div>
+<p class="text-muted text-lg leading-7">The asteroid will pass Earth <a href="https://science.nasa.gov/solar-system/asteroids/apophis-facts/" class="underline">safely</a>. From a narrow strip of ground, it can briefly hide a star. As Apophis sweeps across the sky, the camera has to turn. Could the tripod stay put?</p></div>
+<div class="border border-white/20 rounded-2xl overflow-hidden">
+<canvas id="chart" class="w-full block h-[242px] sm:h-[410px] touch-pan-y cursor-ew-resize" aria-label="Apparent trajectory on an equatorial star chart for the test location in Germany" role="img"></canvas>
+<div class="px-4 sm:px-8 pt-3 pb-6 bg-[#0e182a]">
+<div class="flex gap-4 items-center"><button class="text-mint text-sm font-medium shrink-0 underline underline-offset-4" id="sweep">Play path</button><input aria-label="Minutes from 20:15 UTC" id="time" type="range" min="0" max="130" step=".001" value="86.913" class="w-full min-w-0 h-10 accent-mint"><output for="time" id="clock" class="shrink-0 text-sm font-mono"></output></div>
+<div id="jump" class="grid grid-cols-3 gap-2 mt-4"></div>
+<p class="mt-4 text-muted text-sm leading-6">Select a star to jump to its predicted alignment. JPL Horizons sky track in equatorial coordinates, north up. Times are UTC on 13 April. In Germany the last event falls after local midnight.</p>
+</div></div></section>
+<section id="test" class="mt-12 sm:mt-20 border-t border-white/20 pt-12">
+<p class="font-mono text-xs text-mint tracking-widest">02 &nbsp; / &nbsp; THE EXPERIMENT</p>
+<h2 class="text-[clamp(2.5rem,6.2vw,5.3rem)] leading-[1.02] tracking-[-.068em] mt-5 font-medium">Keep the tripod still.</h2>
+<p class="mt-5 max-w-3xl text-muted text-lg leading-7">Each stripe marks where one star would be hidden, at a different time. Tap or drag the white dot. Only where the stripes overlap could one camera see all the dips.</p>
+<div class="mt-6 flex flex-wrap gap-2 items-center">
+<label class="sr-only" for="region">Test region</label><select id="region" class="px-4 py-2 rounded-lg bg-[#132039] border border-white/25 text-sm"><option value="0">Western Germany</option><option value="1">North of Scotland · offshore</option><option value="2">Western Australia</option></select>
+<button id="reset" class="underline underline-offset-4 px-2 py-3 text-sm">Reset</button></div>
+<div class="mt-4 grid lg:grid-cols-[1.08fr_.92fr] items-center gap-7 sm:gap-11">
+<div><canvas tabindex="0" class="w-full block aspect-[1.16] touch-none rounded-xl cursor-crosshair focus-visible:outline-2" id="bands" role="application" aria-label="Move camera in the local projection using arrows in 25 metre steps, or tap the bands. Home resets."></canvas>
+<div class="flex flex-wrap gap-1 mt-3 justify-between text-sm text-muted"><output id="offset"></output><span>Flat local surface · north up</span></div></div>
+<div><div class="flex gap-3 items-baseline"><strong class="text-6xl sm:text-7xl font-semibold tracking-tight text-mint" id="score" aria-live="polite"></strong><span class="text-muted">modelled dips</span></div><div id="blinks" class="my-5"></div>
+<label for="shift" class="flex gap-2 justify-between text-sm items-center"><span>Shift only the second shadow</span><output id="amount" class="font-mono text-mint"></output></label>
+<input type="range" id="shift" min="-1200" max="1200" step="10" value="0" class="w-full accent-mint h-10">
+<p class="text-sm leading-6 text-muted">This changes one cross-track offset to test sensitivity. A real orbit change affects all three. Each trace shows 300 ms around a possible dip. The model assumes an opaque 340 m disk and instantaneous exposures. Apophis itself stays bright.</p></div></div>
+</section>
+<section class="py-12 sm:py-16 mt-10 sm:mt-16 border-y border-white/15" id="limits">
+<p class="font-mono text-xs tracking-widest text-mint">03 &nbsp; / &nbsp; THE UNCERTAINTY</p>
+<h2 class="text-4xl sm:text-6xl font-medium tracking-[-.06em] mt-5 mb-7">How sure is the crossing?</h2>
+<div class="grid md:grid-cols-2 gap-7 sm:gap-12 text-muted text-lg leading-7">
+<div><p>The direct JPL calculation puts the three star sightlines <strong class="text-white">45, 17 and 42 metres</strong> from the centre of the asteroid at closest alignment, for one model location in Germany. The assumed radius is 170 metres.</p>
+<div class="bg-[#0e182a] p-5 rounded-xl my-5 text-sm">
+<div class="flex justify-between gap-2"><span>Assumed radius</span><span>170 m</span></div><div class="h-2 bg-mint w-[6.58%] mt-1"></div>
+<div class="flex justify-between gap-2 mt-4"><span>Largest projected 3σ semiaxis</span><span>2,585 m</span></div><div class="h-2 bg-[#ffc58e] w-full mt-1"></div></div>
+<p>Even the smallest of the three projected minor semiaxes is about 837 m. These are uncertainty scales perpendicular to the sightline. A location that works for the nominal orbit can miss all three.</p></div>
+<div><p>Two calculations give compatible alignments. One projects the asteroid from the centre of Earth. The other asks JPL Horizons what a camera at the model location would see. Both use orbit solution 220. A <a class="underline" href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis/check">separate sensitivity test</a> moves all three paths together. In one allowed example the best camera position moves 22 km.</p>
+<p class="mt-5">Hipparcos and Gaia both recover the pattern. One star, 48 Aurigae, has a poor Gaia astrometric fit. Earth rotation, terrain, asteroid shape and later orbit updates could change the result.</p>
+<p class="mt-5">A second triple appears over water north of Scotland, and a bright pair crosses in Western Australia. Try them in the simulator. These are research leads awaiting outside review.</p></div>
+</div></section>
+<section class="py-12" id="more"><p class="text-mint text-xs tracking-widest font-mono">MORE FROM SKY CROSSINGS</p>
+<div class="grid sm:grid-cols-2 gap-4 mt-6">
+<a href="apollo/" class="rounded-xl p-6 sm:p-8 bg-[#101c31] hover:bg-[#172641]"><p class="text-sm text-[#ffc58e]">Apollo 11 &nbsp; ↗</p><h2 class="text-3xl sm:text-4xl tracking-tight mt-4">Earth as a ruler.</h2><p class="mt-4 leading-6 text-muted">Measure the Earth in a Moon photograph. Which lens fits the picture?</p></a>
+<a href="fireball/" class="rounded-xl p-6 sm:p-8 bg-[#101c31] hover:bg-[#172641]"><p class="text-sm text-mint">Washington &nbsp; ↗</p><h2 class="text-3xl sm:text-4xl tracking-tight mt-4">One fireball, two tracks.</h2><p class="mt-4 leading-6 text-muted">Two weather satellites saw a bright flash. Why is its position 20 km from a published path?</p></a></div></section>
+<footer class="pt-8 pb-12 border-t border-white/15 text-sm leading-6">
+<nav aria-label="Supporting evidence" class="flex flex-wrap gap-5 underline"><a href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis">Methods and data</a><a href="apophis/events.csv">Events CSV</a><a href="https://github.com/Kapersky1337/sky-crossings">Source</a><a href="https://github.com/Kapersky1337/sky-crossings/issues">Review or correct</a><a href="media/three-blinks.mp4">Film</a></nav>
+<p class="mt-6 text-muted">Zeel Patel · 28 December 2026 · Self-published prediction. The asteroid illustration is artistic. Sky track from JPL Horizons. Stars from Hipparcos, Gaia and HYG v4.1. <a class="underline" href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis#credits">Credits and reuse</a>.</p></footer>
+<dialog id="dialog" class="m-auto w-fit max-w-[94vw] rounded-2xl bg-[#080d18] backdrop:bg-black/85 text-white"><button aria-label="Close film" id="stop" class="absolute top-3 right-3 h-10 w-10 text-2xl bg-black/60 rounded-full z-10">×</button><video aria-label="Illustrated silent film about the three possible alignments" controls id="video" playsinline preload="none" class="max-h-[86svh] max-w-[94vw]" src="media/three-blinks.mp4"></video></dialog>
+</main><script></script></body></html>
