@@ -11,8 +11,8 @@ import check as ray
 import crossings as esa
 
 
-def stations():
-    with (HERE/'nodes.csv').open() as source:
+def stations(path=HERE/'nodes.csv'):
+    with path.open() as source:
         nodes = list(csv.DictReader(source))
     for k in sorted({int(n['step']) for n in nodes}):
         subset = [r for r in nodes if int(r['step'])==k]

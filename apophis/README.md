@@ -6,6 +6,8 @@
 
 [Interactive test](https://kapersky1337.github.io/sky-crossings/#test) · [Eight events](events.csv) · [Alternative fits](sensitivity.csv) · [Second implementation and orbit test](check/)
 
+**Radar model update** · [Turn the preliminary shape](https://kapersky1337.github.io/sky-crossings/experiment/#rotation), [check the inner sphere](shape/), [test the new layout](robust/) and [compare timing methods](radar-calibration/). This uses two conversions of the same radar product. The first seven-camera experiment below uses a circular disk.
+
 A single model location in western Germany lies inside three nominal shadow bands on the night of the [safe 2029 Apophis flyby](https://science.nasa.gov/solar-system/asteroids/apophis-facts/). A camera must turn between events. Apophis stays luminous even if it blocks the entire star. What a high-speed instrument could record is a dip in their combined light.
 
 | Star | 13 April UTC | Star altitude | Sun altitude | Direct miss | Nominal chord | Approximate fraction of combined light lost |

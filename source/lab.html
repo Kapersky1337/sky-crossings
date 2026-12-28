@@ -17,7 +17,7 @@
 <div class="grid md:grid-cols-[1.3fr_1fr] gap-5 md:gap-12 mt-7 items-center">
 <p class="text-lg sm:text-[22px] leading-snug">Two orbital calculations put three fleeting star alignments over western Germany during a safe asteroid flyby. They disagree on where to stand by 2.13 kilometres.</p>
 <p class="text-muted leading-6">I used predictions from JPL and ESA to test one idea. If observers measure the first shadow, can they help another camera catch the next two? This is a simulation. No field observation or external review has confirmed it.</p></div>
-<div class="flex gap-6 mt-6 text-sm text-mint items-center flex-wrap"><a href="#line" class="bg-mint text-[#081521] font-semibold px-5 py-3 rounded-full">Try the experiment ↓</a><a class="underline" href="../media/two-models.jpg">View the comparison graphic ↗</a></div>
+<div class="flex gap-6 mt-6 text-sm text-mint items-center flex-wrap"><a href="#line" class="bg-mint text-[#081521] font-semibold px-5 py-3 rounded-full">Try the experiment ↓</a><a class="underline" href="../media/two-models.jpg">View the comparison graphic ↗</a><a href="#rotation" class="underline">Rotate the radar model ↓</a></div>
 </section>
 <section class="border-t border-white/15 py-10 sm:py-14" id="line">
 <p class="text-mint text-xs font-mono tracking-widest">01 &nbsp; / &nbsp; THE DISAGREEMENT</p>
@@ -60,5 +60,29 @@
 <p class="mt-6 text-muted leading-7 max-w-3xl"><strong class="text-white">The final star is a clock in its own right.</strong> RT Aurigae pulses every 3.73 days. Two timing formulas place the crossing near its bright phase, with hours of uncertainty. <a href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis/stars" class="underline">Check the Cepheid calculation.</a></p>
 <div class="mt-8 flex flex-wrap gap-3 text-sm font-semibold"><a class="bg-mint text-[#081521] px-5 py-3 rounded-full" href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis/independent">ESA reconstruction ↗</a><a class="border border-white/30 px-5 py-3 rounded-full" href="https://github.com/Kapersky1337/sky-crossings/blob/main/apophis/priority.md">Earlier work ↗</a><a class="border border-white/30 px-5 py-3 rounded-full" href="https://github.com/Kapersky1337/sky-crossings/issues">Challenge the result ↗</a></div>
 </section>
+<section id="rotation" class="py-10 sm:py-14 border-t border-white/15">
+<p class="text-mint font-mono tracking-widest text-xs">04 &nbsp; / &nbsp; THE RADAR MODEL</p>
+<h2 class="mt-4 mb-5 text-4xl sm:text-5xl tracking-[-.055em] font-medium">What if Apophis tumbles?</h2>
+<p class="max-w-3xl text-lg text-muted">Inside a preliminary radar model of Apophis, a sphere of radius 124.15 metres fits around its uniform-density centre. Turn the model. The sphere stays put. A starlight path inside that circle always intersects the model.</p>
+<div class="grid md:grid-cols-[1.1fr_1fr] gap-6 md:gap-12 items-center mt-8 bg-[#0e182a] border border-white/15 rounded-2xl p-4 sm:p-8">
+<div><canvas width="1000" height="940" class="block w-full" id="radar" role="img" aria-label="Projection of the triangulated Apophis radar model with the inner sphere and limiting path superimposed"></canvas>
+<div class="flex items-center gap-3 justify-between"><label for="twist">Rotate the model</label><output class="text-mint font-mono" id="orientation" for="twist"></output></div>
+<input type="range" min="0" max="360" step="1" value="27" id="twist" class="h-10 w-full accent-mint"></div>
+<div>
+<p class="text-muted text-sm">Worst path relative to the inner circle</p>
+<output id="clearance" for="count extra" class="font-semibold tracking-tight block text-3xl sm:text-4xl mt-2 mb-3 text-mint"></output>
+<p id="descriptor" class="text-sm leading-6 text-muted min-h-18"></p>
+<div class="flex justify-between gap-3 mt-5"><label for="count">Cameras on the new line</label><output for="count" id="countVal" class="text-mint font-mono"></output></div>
+<input type="range" class="w-full h-10 accent-mint" min="5" max="20" value="7" id="count">
+<div class="flex justify-between gap-3 mt-2"><label for="extra">Added error</label><output for="extra" id="extraVal" class="text-mint font-mono"></output></div>
+<input type="range" class="w-full h-10 accent-mint" min="0" max="70" value="0" id="extra">
+<button class="mt-3 py-3 px-4 rounded-full font-semibold text-sm bg-mint text-[#081521] hover:bg-white" id="stress">Test 13 cameras with 55 m error</button>
+</div></div>
+<div class="grid md:grid-cols-2 gap-6 md:gap-10 leading-7 text-muted mt-7">
+<p><strong class="text-white">A different camera line.</strong> I searched 151 terrain points between the two model locations. Seven carefully placed cameras suffice for the inner-sphere test along the slider family, across two star catalogues and two atmosphere assumptions. The camera catching all three can change with the orbit.</p>
+<p><strong class="text-white">Where the proof ends.</strong> The horizontal line shows a limiting offset in projection. Added error is a hypothetical bound. An orbit outside this family, different shape or displaced centre could defeat the result. This projection illustrates the model. It does not predict the asteroid’s orientation.</p>
+</div>
+<p class="mt-6 leading-7 text-muted"><strong class="text-white">What could a better shape model buy?</strong> In 137,325 matched timing simulations, the first shadow’s centre error fell from 18.75 m RMS with a simple curve fit to 3.29 m when the fit used the exact simulated outline. A 30° tilt error raised it to 11.50 m. The real orientation remains uncertain.</p>
+<p class="mt-6 text-sm text-muted leading-6">Preliminary radar geometry from <a href="https://doi.org/10.26033/ydyq-5756" class="underline">Lawrence &amp; Benner, NASA PDS</a> after Brozović et al., via <a class="underline" href="https://spaceminingdata.com/apophis/">SpaceMiningData</a>. Centred and projected by Zeel Patel. <a class="underline" href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis/robust">Proof and site selection</a> · <a class="underline" href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis/radar-calibration">Timing trials with the radar model</a></p></section>
 <footer class="border-t border-white/15 text-sm leading-6 text-muted py-8"><p class="text-white">Zeel Patel · 28 December 2026 · Independent analysis · Asteroid illustration</p><p class="mt-2">Observing sites remain unconfirmed. Data from ESA NEOCC, JPL Horizons, Gaia, Hipparcos, Copernicus and NGA. <a class="underline" href="https://github.com/Kapersky1337/sky-crossings/tree/main/apophis">Data, credits and limitations</a> · <a class="underline" href="../media/three-blinks.mp4">28-second film</a></p></footer>
 </main><script></script></body></html>

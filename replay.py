@@ -15,6 +15,8 @@ def check(work):
                  'apophis/stars/catalog_checks.py','apophis/independent/validate.py',
                  'apophis/control/control.py','apophis/orbit/validation.py','apophis/network/test_line.py',
                  'apophis/network/experiment.py','apophis/calibration/recover.py',
+                 'apophis/shape/geometry.py','apophis/shape/crosscheck.py',
+                 'apophis/robust/design.py','apophis/radar-calibration/shadow.py',
                  'apollo/replay.py','fireball/stereo.py']:
         run(path)
     events=read('apophis/events.csv')

@@ -25,6 +25,17 @@ try{
   }
  }
  if(section==='experiment/'){
+  const clearance=()=>p.locator('#clearance').innerText()
+  assert.equal(await clearance(),'13.6 m inside')
+  await p.locator('#rotation').screenshot({path:'rotation.jpg'})
+  await p.locator('#twist').fill('193')
+  assert.equal(await clearance(),'13.6 m inside')
+  await p.locator('#count').fill('6')
+  assert.equal(await clearance(),'2.3 m outside')
+  await p.locator('#stress').click()
+  assert.equal(await clearance(),'3.6 m inside')
+  await p.locator('#extra').fill('70')
+  assert.equal(await clearance(),'11.4 m outside')
   const winner=()=>p.locator('#winner').innerText()
   assert.equal(await winner(),'Camera D')
   await p.locator('#line').screenshot({path:'line.jpg'})

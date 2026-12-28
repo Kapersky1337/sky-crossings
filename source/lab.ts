@@ -1,3 +1,4 @@
+import './rotation'
 declare const LAB:{jpl:number[][],esa:number[][],joint:number[][]}
 const byId=(id:string)=>document.getElementById(id)!
 const input=(id:string)=>byId(id) as HTMLInputElement

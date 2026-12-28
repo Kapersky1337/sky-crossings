@@ -19,4 +19,6 @@ c++ -std=c++17 -O3 rock.cpp -o ./sky-illustration
 ./sky-illustration | python -c 'from PIL import Image; import sys; Image.frombytes("RGBA",(1800,1800),sys.stdin.buffer.read()).save("../media/rock.webp",quality=94)'
 ```
 
+The interactive radar projection in rotation.ts uses the [archived mesh conversion](../apophis/shape/) and [layout table](../apophis/robust/) embedded by the build. The control rotates a three-dimensional orthographic projection about an arbitrary display axis. The horizontal line is a projected miss distance, independent of the illustrated orientation.
+
 DM Sans and Instrument Serif are distributed with their SIL Open Font Licences in the media directory. Data and credits are documented in [the methods](../apophis/#credits).
